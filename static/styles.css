@@ -1,0 +1,141 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Times New Roman', serif;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: #333;
+    min-height: 100vh;
+}
+
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 20px;
+}
+
+header {
+    background: white;
+    padding: 30px;
+    border-radius: 8px;
+    text-align: center;
+    margin-bottom: 30px;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+}
+
+header h1 {
+    color: #667eea;
+    margin-bottom: 10px;
+}
+
+main section {
+    background: white;
+    padding: 25px;
+    margin-bottom: 20px;
+    border-radius: 8px;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+}
+
+.form-group {
+    margin-bottom: 15px;
+}
+
+.form-group label {
+    display: block;
+    margin-bottom: 5px;
+    font-weight: bold;
+    color: #333;
+}
+
+.form-group input,
+.form-group textarea {
+    width: 100%;
+    padding: 10px;
+    border: 1px solid #ddd;
+    border-radius: 4px;
+    font-family: 'Courier New', monospace;
+}
+
+.btn-primary, .btn-algo {
+    background: #667eea;
+    color: white;
+    padding: 10px 20px;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    font-size: 16px;
+    transition: 0.3s;
+}
+
+.btn-primary:hover, .btn-algo:hover {
+    background: #764ba2;
+}
+
+.algorithm-buttons {
+    display: flex;
+    gap: 10px;
+}
+
+#resultsOutput {
+    background: #f5f5f5;
+    padding: 15px;
+    border-radius: 4px;
+    /* allow normal wrapping inside container, pre tags will preserve formatting */
+    white-space: normal;
+    font-family: 'Courier New', monospace;
+}
+
+.history-item {
+    display: flex;
+    gap: 10px;
+    align-items: center;
+    margin-bottom: 8px;
+}
+
+.history-item button {
+    padding: 6px 10px;
+    background: #e2e8ff;
+    border: 1px solid #cbd5e1;
+    border-radius: 4px;
+    cursor: pointer;
+}
+
+.selected-info {
+    margin-top: 10px;
+    color: #333;
+    font-style: italic;
+}
+
+.msg {
+    padding: 6px 8px;
+    margin-bottom: 6px;
+    background: #fff;
+    border-left: 4px solid #667eea;
+}
+
+.msg.error {
+    border-left-color: #e53e3e;
+    background: #ffecec;
+}
+
+#resultsOutput pre {
+    background: #fff;
+    padding: 10px;
+    border-radius: 4px;
+    overflow: auto;
+    max-height: 300px;
+    /* preserve exact whitespace inside pre (single-line JSON won't wrap) */
+    white-space: pre;
+}
+
+@media (max-width: 768px) {
+    .container {
+        padding: 10px;
+    }
+    .algorithm-buttons {
+        flex-direction: column;
+    }
+}

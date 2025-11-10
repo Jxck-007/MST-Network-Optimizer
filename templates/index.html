@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MST Network Optimizer</title>
+    <link rel="stylesheet" href="static/styles.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Minimum Cost Electricity Network Optimizer</h1>
+            <p>Powered by Kruskal & Prim Algorithms</p>
+        </header>
+
+        <main>
+            <section class="input-section">
+                <h2>Network Configuration</h2>
+                <form id="networkForm">
+                    <div class="form-group">
+                        <label for="netName">Network Name:</label>
+                        <input type="text" id="netName" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="vertices">Number of Vertices:</label>
+                        <input type="number" id="vertices" min="1" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Edges (u v cost):</label>
+                        <textarea id="edgesInput" placeholder="0 1 4&#10;0 2 3"></textarea>
+                    </div>
+                    <button type="submit" class="btn-primary">Create Network</button>
+                    <div id="selectedNetworkInfo" class="selected-info"></div>
+                </form>
+            </section>
+
+            <section class="algorithm-section">
+                <h2>Algorithm Selection</h2>
+                <div class="algorithm-buttons">
+                    <button id="runKruskalBtn" class="btn-algo">Run Kruskal</button>
+                    <button id="runPrimBtn" class="btn-algo">Run Prim</button>
+                </div>
+            </section>
+
+            <section class="results-section" id="resultsSection">
+                <h2>Results</h2>
+                <div id="resultsOutput"></div>
+            </section>
+
+            <section class="history-section">
+                <h2>Network History</h2>
+                <div id="historyList"></div>
+            </section>
+        </main>
+    </div>
+
+    <script src="{{ url_for('static', filename='app.js') }}"></script>
+</body>
+</html>
